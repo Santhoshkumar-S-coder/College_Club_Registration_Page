@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClubJoin - College Club Registration</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>ClubJoin</h1>
+      <p>Register for your favorite college club!</p>
+
+      <form id="registrationForm">
+        <label for="name">Student Name</label>
+        <input type="text" id="name" placeholder="Enter your name" required />
+
+        <label for="department">Department</label>
+        <input
+          type="text"
+          id="department"
+          placeholder="Enter department"
+          required
+        />
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="Enter email" required />
+
+        <label for="club">Choose a Club</label>
+        <select id="club">
+          <option value="">-- Select a Club --</option>
+          <option value="Coding Club">Coding Club</option>
+          <option value="Dance Club">Dance Club</option>
+          <option value="Music Club">Music Club</option>
+          <option value="Sports Club">Sports Club</option>
+          <option value="Photography Club">Photography Club</option>
+        </select>
+
+        <button type="submit">Register Now</button>
+      </form>
+
+      <p id="message"></p>
+
+      <h2>Registered Students</h2>
+      <ul id="studentList"></ul>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
