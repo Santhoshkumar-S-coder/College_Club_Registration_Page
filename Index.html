@@ -1,109 +1,101 @@
 <!doctype html>
-<html lang="en">
+<html>
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>ClubJoin | College Club Registration</title>
+    <title>ClubJoin</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-
   <body>
     <header>
       <h1>🎓 ClubJoin</h1>
-      <p>Discover your passion. Join your community!</p>
+      <p>Join a club. Explore your interests. Have fun!</p>
     </header>
 
-    <main class="container">
-      <!-- Registration Form -->
-      <section class="form-section">
+    <div class="container">
+      <h2>🌟 Explore Our Clubs</h2>
+
+      <div class="clubs">
+        <div class="club">
+          <h3>💻 Coding Club</h3>
+          <p>Learn programming and technology.</p>
+        </div>
+
+        <div class="club">
+          <h3>💃 Dance Club</h3>
+          <p>Show your dancing talent.</p>
+        </div>
+
+        <div class="club">
+          <h3>🎵 Music Club</h3>
+          <p>Enjoy music and singing.</p>
+        </div>
+
+        <div class="club">
+          <h3>⚽ Sports Club</h3>
+          <p>Play games and stay active.</p>
+        </div>
+
+        <div class="club">
+          <h3>📸 Photography Club</h3>
+          <p>Capture beautiful moments.</p>
+        </div>
+      </div>
+
+      <div class="form-box">
         <h2>📝 Student Registration</h2>
-        <p class="subtitle">Fill in your details to join a club.</p>
 
         <form id="registrationForm">
-          <label for="name">Full Name</label>
-          <input
-            type="text"
-            id="name"
-            placeholder="Enter your full name"
-            minlength="2"
-            required
-          />
+          <label>Name</label>
+          <input type="text" id="name" placeholder="Enter your name" required />
 
-          <label for="department">Department</label>
+          <label>Department</label>
           <input
             type="text"
             id="department"
-            placeholder="Example: Computer Science"
+            placeholder="Enter your department"
             required
           />
 
-          <label for="email">Email Address</label>
+          <label>Email</label>
           <input
             type="email"
             id="email"
-            placeholder="example@gmail.com"
+            placeholder="Enter your email"
             required
           />
-          <small id="emailFeedback"></small>
 
-          <label for="club">Choose Your Club</label>
+          <label>Select Club</label>
           <select id="club" required>
-            <option value="">-- Select a Club --</option>
-            <option value="Coding Club">💻 Coding Club</option>
-            <option value="Dance Club">💃 Dance Club</option>
-            <option value="Music Club">🎵 Music Club</option>
-            <option value="Sports Club">⚽ Sports Club</option>
-            <option value="Photography Club">📸 Photography Club</option>
+            <option value="">Choose a club</option>
+            <option>Coding Club</option>
+            <option>Dance Club</option>
+            <option>Music Club</option>
+            <option>Sports Club</option>
+            <option>Photography Club</option>
           </select>
 
-          <button type="submit" id="registerBtn">Register Now 🚀</button>
+          <button type="submit">Register Now 🎉</button>
         </form>
 
-        <p id="message" role="status" aria-live="polite"></p>
-      </section>
+        <p id="message"></p>
+      </div>
 
-      <!-- Registration Statistics -->
-      <section class="stats">
-        <div class="stat-card">
-          <h2 id="totalStudents">0</h2>
-          <p>Total Students Registered</p>
-        </div>
-
-        <div class="stat-card">
-          <h2 id="totalClubs">0</h2>
-          <p>Clubs Represented</p>
-        </div>
-      </section>
-
-      <!-- Registered Students -->
-      <section class="students-section">
+      <div class="registered">
         <h2>👥 Registered Students</h2>
 
-        <div class="filters">
-          <input
-            type="text"
-            id="searchInput"
-            placeholder="🔍 Search by student name..."
-          />
+        <h3>Total Students: <span id="total">0</span></h3>
 
-          <select id="filterClub">
-            <option value="">All Clubs</option>
-            <option value="Coding Club">Coding Club</option>
-            <option value="Dance Club">Dance Club</option>
-            <option value="Music Club">Music Club</option>
-            <option value="Sports Club">Sports Club</option>
-            <option value="Photography Club">Photography Club</option>
-          </select>
-        </div>
+        <input
+          type="text"
+          id="search"
+          placeholder="Search student by name..."
+        />
 
-        <div id="studentList" class="student-list">
-          <!-- Student cards will appear here -->
-        </div>
-      </section>
-    </main>
+        <div id="studentList"></div>
+      </div>
+    </div>
 
     <footer>
-      <p>© 2026 ClubJoin | College Club Registration Portal</p>
+      <p>© 2026 ClubJoin | College Club Registration</p>
     </footer>
 
     <script src="script.js"></script>

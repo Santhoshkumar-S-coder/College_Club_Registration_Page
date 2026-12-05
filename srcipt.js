@@ -1,228 +1,144 @@
-// Get HTML elements
-
 const form = document.getElementById("registrationForm");
+
 const studentList = document.getElementById("studentList");
+
+const total = document.getElementById("total");
+
 const message = document.getElementById("message");
 
-const emailInput = document.getElementById("email");
-const emailFeedback = document.getElementById("emailFeedback");
+const search = document.getElementById("search");
 
-const searchInput = document.getElementById("searchInput");
-const filterClub = document.getElementById("filterClub");
+// Load students from Local Storage
 
-const totalStudents = document.getElementById("totalStudents");
-const totalClubs = document.getElementById("totalClubs");
+let students = JSON.parse(localStorage.getItem("students")) || [];
 
-// Load saved students from Local Storage
-
-let students = [];
-
-try {
-  students = JSON.parse(localStorage.getItem("clubStudents")) || [];
-  if (!Array.isArray(students)) students = [];
-} catch {
-  students = [];
-}
-
-// Save students to Local Storage
-
-function saveStudents() {
-  localStorage.setItem("clubStudents", JSON.stringify(students));
-}
-
-// Email validation while typing
-
-emailInput.addEventListener("input", function () {
-  const email = emailInput.value.trim();
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-  if (email === "") {
-    emailFeedback.textContent = "";
-  } else if (emailPattern.test(email)) {
-    emailFeedback.textContent = "✓ Valid email address";
-    emailFeedback.style.color = "green";
-  } else {
-    emailFeedback.textContent = "✗ Please enter a valid email";
-    emailFeedback.style.color = "red";
-  }
-});
-
-// Registration form submission
+// Register student
 
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
-  const name = document.getElementById("name").value.trim();
-  const department = document.getElementById("department").value.trim();
-  const email = emailInput.value.trim();
-  const club = document.getElementById("club").value;
+  let name = document.getElementById("name").value.trim();
 
-  const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+  let department = document.getElementById("department").value.trim();
 
-  // Validate name
+  let email = document.getElementById("email").value.trim();
 
-  if (name.length < 2) {
-    showMessage("Please enter a valid name!", "red");
+  let club = document.getElementById("club").value;
+
+  // Email validation
+
+  let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (!pattern.test(email)) {
+    message.style.color = "red";
+
+    message.textContent = "Please enter a valid email!";
+
     return;
   }
 
-  // Validate department
+  // Duplicate email check
 
-  if (department === "") {
-    showMessage("Please enter your department!", "red");
-    return;
-  }
-
-  // Validate email
-
-  if (!emailPattern.test(email)) {
-    showMessage("Please enter a valid email address!", "red");
-    return;
-  }
-
-  // Validate club selection
-
-  if (club === "") {
-    showMessage("Please select a club!", "red");
-    return;
-  }
-
-  // Check duplicate email
-
-  const duplicate = students.some(
+  let duplicate = students.some(
     (student) => student.email.toLowerCase() === email.toLowerCase(),
   );
 
   if (duplicate) {
-    showMessage("This email is already registered!", "red");
+    message.style.color = "red";
+
+    message.textContent = "Email already registered!";
+
     return;
   }
 
   // Create student object
 
-  const student = {
-    id: Date.now().toString() + Math.random().toString(36).slice(2),
+  let student = {
+    id: Date.now(),
     name: name,
     department: department,
     email: email,
     club: club,
   };
 
-  // Add student
-
   students.push(student);
 
-  // Save and update page
+  // Save data
 
-  saveStudents();
-  displayStudents();
+  localStorage.setItem("students", JSON.stringify(students));
 
-  showMessage("🎉 Registration successful!", "green");
+  message.style.color = "green";
 
-  // Reset form
+  message.textContent = "🎉 Registration successful!";
 
   form.reset();
-  emailFeedback.textContent = "";
+
+  displayStudents();
 });
 
-// Display messages
-
-function showMessage(text, color) {
-  message.textContent = text;
-  message.style.color = color;
-}
-
-// Display registered students
+// Display students
 
 function displayStudents() {
   studentList.innerHTML = "";
 
-  // Search and filter
+  let searchValue = search.value.toLowerCase();
 
-  const searchValue = searchInput.value.toLowerCase().trim();
-  const selectedClub = filterClub.value;
+  let filtered = students.filter((student) =>
+    student.name.toLowerCase().includes(searchValue),
+  );
 
-  const filteredStudents = students.filter((student) => {
-    const matchesName = student.name.toLowerCase().includes(searchValue);
+  total.textContent = students.length;
 
-    const matchesClub = selectedClub === "" || student.club === selectedClub;
+  if (filtered.length === 0) {
+    studentList.textContent = "No students found.";
 
-    return matchesName && matchesClub;
-  });
-
-  // Update statistics
-
-  totalStudents.textContent = students.length;
-
-  totalClubs.textContent = new Set(
-    students.map((student) => student.club),
-  ).size;
-
-  // Empty list message
-
-  if (filteredStudents.length === 0) {
-    const empty = document.createElement("p");
-    empty.className = "empty-message";
-
-    empty.textContent =
-      students.length === 0
-        ? "No registrations yet. Be the first to join! 🎓"
-        : "No matching students found.";
-
-    studentList.appendChild(empty);
     return;
   }
 
-  filteredStudents.forEach((student) => {
-    const card = document.createElement("div");
-    card.className = "student-card";
+  filtered.forEach(function (student) {
+    let div = document.createElement("div");
 
-    const heading = document.createElement("h3");
+    div.className = "student";
+
+    let heading = document.createElement("h3");
     heading.textContent = "👤 " + student.name;
 
-    const department = document.createElement("p");
+    let department = document.createElement("p");
     department.textContent = "Department: " + student.department;
 
-    const email = document.createElement("p");
+    let email = document.createElement("p");
     email.textContent = "Email: " + student.email;
 
-    const club = document.createElement("span");
-    club.className = "club-tag";
-    club.textContent = "🎯 " + student.club;
+    let club = document.createElement("p");
+    club.textContent = "Club: " + student.club;
 
-    const deleteButton = document.createElement("button");
-    deleteButton.className = "delete-btn";
-    deleteButton.textContent = "Delete Registration";
+    let button = document.createElement("button");
 
-    deleteButton.addEventListener("click", function () {
-      const confirmDelete = confirm(
-        "Are you sure you want to delete this registration?",
-      );
+    button.className = "delete";
+    button.textContent = "Delete";
 
-      if (confirmDelete) {
-        students = students.filter((s) => s.id !== student.id);
+    button.onclick = function () {
+      students = students.filter((s) => s.id !== student.id);
 
-        saveStudents();
-        displayStudents();
+      localStorage.setItem("students", JSON.stringify(students));
 
-        showMessage("Registration deleted successfully!", "green");
-      }
-    });
+      displayStudents();
+    };
 
-    // Add elements to card
+    div.appendChild(heading);
+    div.appendChild(department);
+    div.appendChild(email);
+    div.appendChild(club);
+    div.appendChild(button);
 
-    card.appendChild(heading);
-    card.appendChild(department);
-    card.appendChild(email);
-    card.appendChild(club);
-    card.appendChild(deleteButton);
-
-    studentList.appendChild(card);
+    studentList.appendChild(div);
   });
 }
 
-searchInput.addEventListener("input", displayStudents);
+// Search students
 
-filterClub.addEventListener("change", displayStudents);
+search.addEventListener("input", displayStudents);
+
+// Show saved students when page opens
 
 displayStudents();
