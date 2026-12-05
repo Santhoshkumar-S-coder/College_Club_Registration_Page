@@ -1,53 +1,83 @@
+// Get saved students from Local Storage
 let students = JSON.parse(localStorage.getItem("students")) || [];
 
 // Get HTML elements
 const form = document.getElementById("registrationForm");
+
 const nameInput = document.getElementById("name");
 const departmentInput = document.getElementById("department");
 const emailInput = document.getElementById("email");
 const clubInput = document.getElementById("club");
 
+const nameError = document.getElementById("nameError");
+const departmentError = document.getElementById("departmentError");
 const emailError = document.getElementById("emailError");
+
 const message = document.getElementById("message");
 const studentList = document.getElementById("studentList");
 const total = document.getElementById("total");
 const search = document.getElementById("search");
 
-// Email validation pattern
+// Validation patterns
+let namePattern = /^[A-Za-z ]+$/;
+let departmentPattern = /^[A-Za-z ]+$/;
 let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-// Name validation pattern
-let namePattern = /^[A-Za-z ]+$/;
-
-// Department validation pattern
-let departmentPattern = /^[A-Za-z ]+$/;
-
-// Show error message
+// Function to show error
 function showError(element, text) {
-  element.textContent = text;
-  element.style.color = "red";
+  element.textContent = "❌ " + text;
+  element.className = "error invalid";
 }
 
-// Clear error message
-function clearError(element) {
-  element.textContent = "";
+// Function to show success
+function showSuccess(element, text) {
+  element.textContent = "✅ " + text;
+  element.className = "error valid";
 }
 
-// Live email validation
+// NAME VALIDATION
+nameInput.addEventListener("input", function () {
+  let name = nameInput.value.trim();
+
+  if (name === "") {
+    showError(nameError, "Please enter your name.");
+  } else if (!namePattern.test(name)) {
+    showError(nameError, "Name should contain only letters and spaces.");
+  } else {
+    showSuccess(nameError, "Name is valid!");
+  }
+});
+
+// DEPARTMENT VALIDATION
+departmentInput.addEventListener("input", function () {
+  let department = departmentInput.value.trim();
+
+  if (department === "") {
+    showError(departmentError, "Please enter your department.");
+  } else if (!departmentPattern.test(department)) {
+    showError(
+      departmentError,
+      "Department should contain only letters and spaces.",
+    );
+  } else {
+    showSuccess(departmentError, "Department is valid!");
+  }
+});
+
+// EMAIL VALIDATION
 emailInput.addEventListener("input", function () {
   let email = emailInput.value.trim();
 
   if (email === "") {
     showError(emailError, "Please enter your email.");
   } else if (!emailPattern.test(email)) {
-    showError(emailError, "❌ Please enter a valid email address!");
+    showError(emailError, "Please enter a valid email address!");
   } else {
-    emailError.style.color = "green";
-    emailError.textContent = "✅ Valid email address!";
+    showSuccess(emailError, "Email address is valid!");
   }
 });
 
-// Registration form validation
+// FORM SUBMISSION
 form.addEventListener("submit", function (event) {
   event.preventDefault();
 
@@ -56,31 +86,34 @@ form.addEventListener("submit", function (event) {
   let email = emailInput.value.trim();
   let club = clubInput.value;
 
-  // Clear previous messages
-  clearError(message);
+  // Clear previous general message
+  message.textContent = "";
 
-  // Check student name
+  // Check name
   if (name === "") {
-    showError(message, "Please enter your name.");
+    showError(nameError, "Please enter your name.");
     nameInput.focus();
     return;
   }
 
   if (!namePattern.test(name)) {
-    showError(message, "Name should contain only letters and spaces.");
+    showError(nameError, "Name should contain only letters and spaces.");
     nameInput.focus();
     return;
   }
 
   // Check department
   if (department === "") {
-    showError(message, "Please enter your department.");
+    showError(departmentError, "Please enter your department.");
     departmentInput.focus();
     return;
   }
 
   if (!departmentPattern.test(department)) {
-    showError(message, "Department should contain only letters and spaces.");
+    showError(
+      departmentError,
+      "Department should contain only letters and spaces.",
+    );
     departmentInput.focus();
     return;
   }
@@ -93,12 +126,10 @@ form.addEventListener("submit", function (event) {
   }
 
   if (!emailPattern.test(email)) {
-    showError(emailError, "❌ Please enter a valid email address!");
+    showError(emailError, "Please enter a valid email address!");
     emailInput.focus();
     return;
   }
-
-  clearError(emailError);
 
   // Check duplicate email
   let duplicate = students.some(function (student) {
@@ -106,14 +137,15 @@ form.addEventListener("submit", function (event) {
   });
 
   if (duplicate) {
-    showError(message, "This email is already registered!");
+    showError(emailError, "This email is already registered!");
     emailInput.focus();
     return;
   }
 
-  // Check club selection
+  // Check club
   if (club === "") {
-    showError(message, "Please select a club.");
+    message.style.color = "red";
+    message.textContent = "❌ Please select a club.";
     clubInput.focus();
     return;
   }
@@ -130,22 +162,25 @@ form.addEventListener("submit", function (event) {
   // Add student
   students.push(student);
 
-  // Save in Local Storage
+  // Save student in Local Storage
   localStorage.setItem("students", JSON.stringify(students));
 
-  // Success message
+  // Show success message
   message.style.color = "green";
   message.textContent = "✅ Registration successful!";
 
-  // Clear form
+  // Clear form and validation messages
   form.reset();
-  clearError(emailError);
 
-  // Display students
+  nameError.textContent = "";
+  departmentError.textContent = "";
+  emailError.textContent = "";
+
+  // Update student list
   displayStudents();
 });
 
-// Display registered students
+// DISPLAY REGISTERED STUDENTS
 function displayStudents() {
   studentList.innerHTML = "";
 
@@ -172,6 +207,7 @@ function displayStudents() {
       student.club;
 
     let deleteButton = document.createElement("button");
+
     deleteButton.textContent = "Delete";
     deleteButton.className = "delete-btn";
 
@@ -185,10 +221,11 @@ function displayStudents() {
     studentList.appendChild(card);
   });
 
+  // Update total registrations
   total.textContent = students.length;
 }
 
-// Delete student
+// DELETE STUDENT
 function deleteStudent(id) {
   students = students.filter(function (student) {
     return student.id !== id;
@@ -199,10 +236,10 @@ function deleteStudent(id) {
   displayStudents();
 }
 
-// Search students
+// SEARCH STUDENTS
 search.addEventListener("input", function () {
   displayStudents();
 });
 
-// Display saved students when page loads
+// DISPLAY SAVED STUDENTS WHEN PAGE LOADS
 displayStudents();

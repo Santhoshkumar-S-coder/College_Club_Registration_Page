@@ -6,6 +6,7 @@
     <title>ClubJoin - College Club Registration</title>
     <link rel="stylesheet" href="style.css" />
   </head>
+
   <body>
     <header>
       <h1>ClubJoin 🎓</h1>
@@ -13,6 +14,7 @@
     </header>
 
     <main>
+      <!-- Club Section -->
       <section class="clubs">
         <h2>Explore Our Clubs</h2>
 
@@ -44,12 +46,15 @@
         </div>
       </section>
 
+      <!-- Registration Form -->
       <section class="registration">
         <h2>Student Registration Form</h2>
 
         <form id="registrationForm" novalidate>
           <label for="name">Student Name</label>
           <input type="text" id="name" placeholder="Enter your name" required />
+
+          <p id="nameError" class="error"></p>
 
           <label for="department">Department</label>
           <input
@@ -59,6 +64,8 @@
             required
           />
 
+          <p id="departmentError" class="error"></p>
+
           <label for="email">Email Address</label>
           <input
             type="text"
@@ -67,7 +74,7 @@
             required
           />
 
-          <p id="emailError"></p>
+          <p id="emailError" class="error"></p>
 
           <label for="club">Select Your Club</label>
           <select id="club" required>
@@ -85,6 +92,7 @@
         </form>
       </section>
 
+      <!-- Registered Students -->
       <section class="students">
         <h2>Registered Students</h2>
 
