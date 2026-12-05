@@ -6,67 +6,60 @@
     <title>ClubJoin - College Club Registration</title>
     <link rel="stylesheet" href="style.css" />
   </head>
-
   <body>
     <header>
       <h1>ClubJoin 🎓</h1>
-      <p>Join a club. Explore your interests. Make memories!</p>
+      <p>Join a club. Explore your interests!</p>
     </header>
 
     <main>
-      <!-- Club Section -->
-      <section class="clubs">
+      <section>
         <h2>Explore Our Clubs</h2>
 
         <div class="club-container">
           <div class="club-card">
             <h3>💻 Coding Club</h3>
-            <p>Learn programming and build projects.</p>
+            <p>Learn programming.</p>
           </div>
 
           <div class="club-card">
             <h3>💃 Dance Club</h3>
-            <p>Show your talent and enjoy dancing.</p>
+            <p>Show your dancing talent.</p>
           </div>
 
           <div class="club-card">
             <h3>🎵 Music Club</h3>
-            <p>Share your love for music and singing.</p>
+            <p>Enjoy music and singing.</p>
           </div>
 
           <div class="club-card">
             <h3>⚽ Sports Club</h3>
-            <p>Stay active and play your favourite sports.</p>
+            <p>Play your favourite sports.</p>
           </div>
 
           <div class="club-card">
             <h3>📸 Photography Club</h3>
-            <p>Capture moments and improve your skills.</p>
+            <p>Capture beautiful moments.</p>
           </div>
         </div>
       </section>
 
-      <!-- Registration Form -->
-      <section class="registration">
+      <section>
         <h2>Student Registration Form</h2>
 
         <form id="registrationForm" novalidate>
-          <label for="name">Student Name</label>
+          <label>Student Name</label>
           <input type="text" id="name" placeholder="Enter your name" required />
 
-          <p id="nameError" class="error"></p>
-
-          <label for="department">Department</label>
+          <label>Department</label>
           <input
             type="text"
             id="department"
-            placeholder="Enter your department"
+            placeholder="Enter department"
             required
           />
 
-          <p id="departmentError" class="error"></p>
-
-          <label for="email">Email Address</label>
+          <label>Email Address</label>
           <input
             type="text"
             id="email"
@@ -74,9 +67,9 @@
             required
           />
 
-          <p id="emailError" class="error"></p>
+          <p id="emailError"></p>
 
-          <label for="club">Select Your Club</label>
+          <label>Select Your Club</label>
           <select id="club" required>
             <option value="">Choose a club</option>
             <option value="Coding Club">Coding Club</option>
@@ -92,15 +85,10 @@
         </form>
       </section>
 
-      <!-- Registered Students -->
-      <section class="students">
+      <section>
         <h2>Registered Students</h2>
 
-        <input
-          type="text"
-          id="search"
-          placeholder="Search students by name..."
-        />
+        <input type="text" id="search" placeholder="Search students" />
 
         <h3>Total Registrations: <span id="total">0</span></h3>
 

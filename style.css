@@ -10,7 +10,6 @@ body {
   color: #333;
 }
 
-/* Header */
 header {
   background-color: #7651c9;
   color: white;
@@ -18,11 +17,6 @@ header {
   padding: 30px;
 }
 
-header h1 {
-  margin-bottom: 10px;
-}
-
-/* Main sections */
 main {
   width: 90%;
   max-width: 1000px;
@@ -42,7 +36,6 @@ h2 {
   text-align: center;
 }
 
-/* Club cards */
 .club-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
@@ -54,12 +47,11 @@ h2 {
   padding: 20px;
   text-align: center;
   border-radius: 10px;
-  transition: 0.3s;
 }
 
 .club-card:hover {
-  transform: translateY(-5px);
   background-color: #dfd0ff;
+  transform: translateY(-5px);
 }
 
 .club-card h3 {
@@ -67,7 +59,6 @@ h2 {
   margin-bottom: 10px;
 }
 
-/* Registration form */
 form {
   max-width: 500px;
   margin: auto;
@@ -95,22 +86,11 @@ select:focus {
   border-color: #7651c9;
 }
 
-/* Error messages */
-.error {
+#emailError {
   font-size: 13px;
   margin-top: 5px;
-  margin-bottom: 8px;
 }
 
-.invalid {
-  color: red;
-}
-
-.valid {
-  color: green;
-}
-
-/* Buttons */
 button {
   width: 100%;
   padding: 12px;
@@ -127,21 +107,14 @@ button:hover {
   background-color: #5635a0;
 }
 
-/* General message */
 #message {
-  margin-top: 12px;
   text-align: center;
+  margin-top: 12px;
   font-weight: bold;
 }
 
-/* Registered students */
 #search {
   margin-bottom: 15px;
-}
-
-.students h3 {
-  margin-bottom: 15px;
-  color: #6842b5;
 }
 
 .student-card {
@@ -151,22 +124,12 @@ button:hover {
   border-radius: 8px;
 }
 
-.student-card p {
-  margin-bottom: 5px;
-}
-
 .delete-btn {
-  width: auto;
-  padding: 7px 12px;
-  margin-top: 10px;
   background-color: #e05252;
+  width: auto;
+  padding: 8px 15px;
 }
 
-.delete-btn:hover {
-  background-color: #bd3030;
-}
-
-/* Footer */
 footer {
   background-color: #7651c9;
   color: white;
@@ -174,13 +137,8 @@ footer {
   padding: 18px;
 }
 
-/* Mobile screen */
 @media (max-width: 600px) {
   main {
     width: 95%;
-  }
-
-  section {
-    padding: 18px;
   }
 }
