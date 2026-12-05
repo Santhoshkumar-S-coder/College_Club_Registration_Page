@@ -1,53 +1,57 @@
 <!doctype html>
-<html>
+<html lang="en">
   <head>
-    <title>ClubJoin</title>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClubJoin - College Club Registration</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header>
-      <h1>🎓 ClubJoin</h1>
-      <p>Join a club. Explore your interests. Have fun!</p>
+      <h1>ClubJoin 🎓</h1>
+      <p>Join a club. Explore your interests. Make memories!</p>
     </header>
 
-    <div class="container">
-      <h2>🌟 Explore Our Clubs</h2>
+    <main>
+      <section class="clubs">
+        <h2>Explore Our Clubs</h2>
 
-      <div class="clubs">
-        <div class="club">
-          <h3>💻 Coding Club</h3>
-          <p>Learn programming and technology.</p>
+        <div class="club-container">
+          <div class="club-card">
+            <h3>💻 Coding Club</h3>
+            <p>Learn programming and build projects.</p>
+          </div>
+
+          <div class="club-card">
+            <h3>💃 Dance Club</h3>
+            <p>Show your talent and enjoy dancing.</p>
+          </div>
+
+          <div class="club-card">
+            <h3>🎵 Music Club</h3>
+            <p>Share your love for music and singing.</p>
+          </div>
+
+          <div class="club-card">
+            <h3>⚽ Sports Club</h3>
+            <p>Stay active and play your favourite sports.</p>
+          </div>
+
+          <div class="club-card">
+            <h3>📸 Photography Club</h3>
+            <p>Capture moments and improve your skills.</p>
+          </div>
         </div>
+      </section>
 
-        <div class="club">
-          <h3>💃 Dance Club</h3>
-          <p>Show your dancing talent.</p>
-        </div>
+      <section class="registration">
+        <h2>Student Registration Form</h2>
 
-        <div class="club">
-          <h3>🎵 Music Club</h3>
-          <p>Enjoy music and singing.</p>
-        </div>
-
-        <div class="club">
-          <h3>⚽ Sports Club</h3>
-          <p>Play games and stay active.</p>
-        </div>
-
-        <div class="club">
-          <h3>📸 Photography Club</h3>
-          <p>Capture beautiful moments.</p>
-        </div>
-      </div>
-
-      <div class="form-box">
-        <h2>📝 Student Registration</h2>
-
-        <form id="registrationForm">
-          <label>Name</label>
+        <form id="registrationForm" novalidate>
+          <label for="name">Student Name</label>
           <input type="text" id="name" placeholder="Enter your name" required />
 
-          <label>Department</label>
+          <label for="department">Department</label>
           <input
             type="text"
             id="department"
@@ -55,42 +59,46 @@
             required
           />
 
-          <label>Email</label>
-
-          <input type="text" id="email" placeholder="Enter your email" />
+          <label for="email">Email Address</label>
+          <input
+            type="text"
+            id="email"
+            placeholder="Enter your email"
+            required
+          />
 
           <p id="emailError"></p>
 
-          <label>Select Club</label>
+          <label for="club">Select Your Club</label>
           <select id="club" required>
             <option value="">Choose a club</option>
-            <option>Coding Club</option>
-            <option>Dance Club</option>
-            <option>Music Club</option>
-            <option>Sports Club</option>
-            <option>Photography Club</option>
+            <option value="Coding Club">Coding Club</option>
+            <option value="Dance Club">Dance Club</option>
+            <option value="Music Club">Music Club</option>
+            <option value="Sports Club">Sports Club</option>
+            <option value="Photography Club">Photography Club</option>
           </select>
 
-          <button type="submit">Register Now 🎉</button>
+          <button type="submit">Register Now</button>
+
+          <p id="message"></p>
         </form>
+      </section>
 
-        <p id="message"></p>
-      </div>
-
-      <div class="registered">
-        <h2>👥 Registered Students</h2>
-
-        <h3>Total Students: <span id="total">0</span></h3>
+      <section class="students">
+        <h2>Registered Students</h2>
 
         <input
           type="text"
           id="search"
-          placeholder="Search student by name..."
+          placeholder="Search students by name..."
         />
 
+        <h3>Total Registrations: <span id="total">0</span></h3>
+
         <div id="studentList"></div>
-      </div>
-    </div>
+      </section>
+    </main>
 
     <footer>
       <p>© 2026 ClubJoin | College Club Registration</p>

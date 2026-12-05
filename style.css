@@ -1,69 +1,82 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
   font-family: Arial, sans-serif;
-  background-color: #f3efff;
-  margin: 0;
+  background-color: #f3edff;
   color: #333;
 }
 
 /* Header */
-
 header {
-  background-color: #7864c9;
+  background-color: #7651c9;
   color: white;
   text-align: center;
-  padding: 25px;
+  padding: 30px;
 }
 
 header h1 {
-  font-size: 35px;
+  margin-bottom: 10px;
 }
 
-/* Main container */
-
-.container {
-  width: 85%;
-  max-width: 850px;
-  margin: 30px auto;
+/* Main sections */
+main {
+  width: 90%;
+  max-width: 1000px;
+  margin: 25px auto;
 }
 
-/* Club cards */
-
-.clubs {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-
-.club {
-  background-color: white;
-  padding: 18px;
-  border-radius: 12px;
-  border-left: 5px solid #7864c9;
-  transition: 0.3s;
-}
-
-.club:hover {
-  transform: translateY(-5px);
-  background-color: #e9e3ff;
-}
-
-/* Registration form */
-
-.form-box {
+section {
   background-color: white;
   padding: 25px;
-  margin-top: 30px;
+  margin-bottom: 25px;
   border-radius: 12px;
-  box-shadow: 0 3px 10px #ddd;
 }
 
 h2 {
-  color: #6853b4;
+  color: #6842b5;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+/* Club cards */
+.club-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 15px;
+}
+
+.club-card {
+  background-color: #eee6ff;
+  padding: 20px;
+  text-align: center;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.club-card:hover {
+  transform: translateY(-5px);
+  background-color: #dfd0ff;
+}
+
+.club-card h3 {
+  color: #6842b5;
+  margin-bottom: 10px;
+}
+
+/* Registration form */
+form {
+  max-width: 500px;
+  margin: auto;
 }
 
 label {
   display: block;
   margin-top: 15px;
+  margin-bottom: 5px;
   font-weight: bold;
 }
 
@@ -71,77 +84,91 @@ input,
 select {
   width: 100%;
   padding: 12px;
-  margin-top: 7px;
-  box-sizing: border-box;
   border: 1px solid #ccc;
-  border-radius: 7px;
+  border-radius: 6px;
+  font-size: 15px;
 }
 
-/* Button */
-
-button {
-  width: 100%;
-  padding: 13px;
-  margin-top: 20px;
-  background-color: #7864c9;
-  color: white;
-  border: none;
-  border-radius: 7px;
-  font-size: 16px;
-  cursor: pointer;
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #7651c9;
 }
 
-button:hover {
-  background-color: #5843a5;
-}
-
-/* Registered students */
-
-.registered {
-  background-color: white;
-  margin-top: 30px;
-  padding: 25px;
-  border-radius: 12px;
-}
-
-#studentList {
-  margin-top: 20px;
-}
-
-.student {
-  background-color: #eeeaff;
-  padding: 15px;
-  margin-top: 12px;
-  border-radius: 8px;
-}
-
-.delete {
-  background-color: #e65353;
-  padding: 8px;
-}
-
+/* Email error message */
 #emailError {
   color: red;
   font-size: 13px;
   margin-top: 5px;
 }
 
+/* Button */
+button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 20px;
+  background-color: #7651c9;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #5635a0;
+}
+
+/* Messages */
+#message {
+  margin-top: 12px;
+  text-align: center;
+  font-weight: bold;
+}
+
+/* Registered students */
+#search {
+  margin-bottom: 15px;
+}
+
+.students h3 {
+  margin-bottom: 15px;
+  color: #6842b5;
+}
+
+.student-card {
+  background-color: #eee6ff;
+  padding: 15px;
+  margin-bottom: 10px;
+  border-radius: 8px;
+}
+
+.student-card p {
+  margin-bottom: 5px;
+}
+
+.delete-btn {
+  width: auto;
+  padding: 7px 12px;
+  margin-top: 10px;
+  background-color: #e05252;
+}
+
+/* Footer */
 footer {
-  background-color: #7864c9;
+  background-color: #7651c9;
   color: white;
   text-align: center;
-  padding: 15px;
-  margin-top: 30px;
+  padding: 18px;
 }
 
 /* Mobile screen */
-
 @media (max-width: 600px) {
-  .clubs {
-    grid-template-columns: 1fr;
+  main {
+    width: 95%;
   }
 
-  .container {
-    width: 90%;
+  section {
+    padding: 18px;
   }
 }
