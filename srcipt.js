@@ -134,6 +134,23 @@ function displayStudents() {
     studentList.appendChild(div);
   });
 }
+const emailInput = document.getElementById("email");
+const emailError = document.getElementById("emailError");
+
+emailInput.addEventListener("input", function () {
+  let email = emailInput.value.trim();
+
+  let pattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+  if (email === "") {
+    emailError.textContent = "";
+  } else if (!pattern.test(email)) {
+    emailError.textContent = "❌ Please enter a valid email address!";
+  } else {
+    emailError.textContent = "✅ Valid email address!";
+    emailError.style.color = "green";
+  }
+});
 
 // Search students
 

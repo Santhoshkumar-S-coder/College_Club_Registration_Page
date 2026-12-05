@@ -120,6 +120,12 @@ button:hover {
   padding: 8px;
 }
 
+#emailError {
+  color: red;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
 footer {
   background-color: #7864c9;
   color: white;
